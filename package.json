@@ -1,0 +1,14 @@
+{
+  "name": "nexora-digital",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nexora Digital studio website. Zero-dependency static site with en/de/bs routes.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
