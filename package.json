@@ -5,10 +5,15 @@
   "type": "module",
   "description": "Nexora Digital studio website. Zero-dependency static site with en/de/bs routes.",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs",
-    "test": "node scripts/build.mjs && node scripts/check.mjs"
+    "test": "npm run build && npm run check"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
 }

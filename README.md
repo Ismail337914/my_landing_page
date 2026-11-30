@@ -1,11 +1,12 @@
 # Nexora Digital website
 
-Static, dependency-free site in three languages (`/en/`, `/de/`, `/bs/`). Node 20+ is the only requirement.
+Vite static site in three languages (`/en/`, `/de/`, `/bs/`). Node 20+ is required.
 
 ```bash
-npm run build   # src/ -> dist/
+npm run dev     # Vite development server
+npm run build   # Vite build -> dist/
+npm run preview # preview the Vite build
 npm run check   # translations, SEO, anchors, assets, geometry
-npm run serve   # preview at http://localhost:4173
 ```
 
 ## Where things live
