@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { site } from "../src/config.mjs";
 import { dictionaries } from "../src/i18n/index.mjs";
 import { projects } from "../src/data/projects.mjs";
-import { PAIRS, innerRadius } from "../src/geometry.mjs";
+import { PAIRS, CHAINS, innerRadius } from "../src/geometry.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -43,13 +43,15 @@ for (const [name, [outer, border, pad]] of Object.entries(PAIRS)) {
   const inner = innerRadius(outer, inset);
   if (inner < 0) fail(`geometry ${name}: negative radius`);
   if (outer >= inset && outer - inner !== inset) fail(`geometry ${name}: not concentric`);
+  if (inset > outer && inner !== inset - outer) fail(`geometry ${name}: exception case wrong`);
 }
-const ringNames = ["hero1", "hero2", "hero3", "hero4"];
-ringNames.slice(0, -1).forEach((n, i) => {
-  const [, b, p] = PAIRS[n];
-  const nextOuter = PAIRS[ringNames[i + 1]][0];
-  if (innerRadius(PAIRS[n][0], b + p) !== nextOuter) fail(`geometry ${n} -> ${ringNames[i + 1]}: radii do not chain`);
-});
+for (const chain of CHAINS) {
+  chain.slice(0, -1).forEach((name, i) => {
+    const [outer, border, pad] = PAIRS[name];
+    const next = chain[i + 1];
+    if (innerRadius(outer, border + pad) !== PAIRS[next][0]) fail(`geometry ${name} -> ${next}: radii do not chain`);
+  });
+}
 
 /* 3. Built pages */
 const exists = (p) => access(p).then(() => true, () => false);

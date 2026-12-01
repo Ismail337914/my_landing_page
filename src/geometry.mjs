@@ -17,22 +17,28 @@ export const innerRadius = (outer, inset) =>
 
 // name: [outerRadius, borderWidth, padding]
 export const PAIRS = {
-  // Pill navigation bar -> language switcher -> active language indicator
-  nav: [999, 1, 6],
   // Mobile menu panel -> menu items
-  menu: [28, 1, 10],
-  // Project card -> image frame
-  card: [28, 1, 8],
-  // Service icon tile -> glyph plate (inset exceeds radius: exception applies)
-  icon: [14, 1, 17],
-  // Contact panel -> inputs and submit button
-  panel: [32, 1, 20],
-  // Hero composition: four concentric squares, 28px apart (no border)
-  hero1: [132, 0, 26],
-  hero2: [106, 0, 26],
-  hero3: [80, 0, 26],
-  hero4: [54, 0, 26],
+  menu: [24, 1, 8],
+  // Service icon tile -> white plate
+  icon: [16, 0, 8],
+  // Contact form panel -> inputs and submit button
+  panel: [28, 1, 16],
+  // Hero illustration: soft panel -> white card -> media area -> blocks
+  hero1: [44, 0, 14],
+  hero2: [30, 0, 16],
+  hero3: [14, 0, 8],
+  // Project card -> image frame -> placeholder window -> window content blocks.
+  // shotblock is inset further than its radius, so the exception applies (|8 - 16| = 8).
+  card: [28, 1, 9],
+  shot: [18, 0, 10],
+  shotblock: [8, 0, 16],
 };
+
+// Pairs whose inner radius must equal the next pair's outer radius.
+export const CHAINS = [
+  ["hero1", "hero2", "hero3"],
+  ["card", "shot", "shotblock"],
+];
 
 export function geometryCss() {
   const lines = [":root {"];

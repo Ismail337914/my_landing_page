@@ -36,4 +36,4 @@ The contact form posts JSON to `NEXORA_FORM_ENDPOINT` when set (for example a Fo
 
 ## Languages
 
-English is the default at `/`. A visitor who has switched language before is sent to their language; nobody is redirected by location. The switcher keeps the current section (`/en/#services` becomes `/de/#services`).
+Bosnian is the default at `/` and first in the language switcher (BS, EN, DE; change `languages` and `defaultLanguage` in `src/config.mjs`). A visitor who has switched language before is sent to their language; nobody is redirected by location. The switcher keeps the current section (`/en/#services` becomes `/de/#services`).

@@ -9,8 +9,8 @@ export const site = {
   url: (env.NEXORA_SITE_URL || "https://nexora-digital.example").replace(/\/$/, ""),
   // Sub-path when hosted below the domain root, e.g. "/my_landing_page" on GitHub Pages.
   basePath: (env.NEXORA_BASE_PATH || "").replace(/\/$/, ""),
-  languages: ["en", "de", "bs"],
-  defaultLanguage: "en",
+  languages: ["bs", "en", "de"], // order = order in the language switcher
+  defaultLanguage: "bs", // served at "/" and used as x-default
   locales: { en: "en_US", de: "de_DE", bs: "bs_BA" },
   contact: {
     email: env.NEXORA_EMAIL || "hello@nexora-digital.example", // PLACEHOLDER

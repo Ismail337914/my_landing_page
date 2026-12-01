@@ -1,12 +1,11 @@
 export default {
   meta: {
-    title: "Nexora Digital | Websites, Webanwendungen und Software",
+    title: "Nexora Digital | Websites, Anwendungen und digitale Lösungen",
     description:
-      "Nexora Digital ist ein Digitalstudio, das professionelle Websites, Webanwendungen und Softwarelösungen für Unternehmen gestaltet und entwickelt.",
-    ogTitle: "Nexora Digital. Digitale Erlebnisse, die Unternehmen voranbringen.",
-    ogDescription:
-      "Wir gestalten und entwickeln Websites, Webanwendungen und Softwarelösungen, die Unternehmen beim Wachsen und effizienteren Arbeiten unterstützen.",
-    ogAlt: "Nexora Digital Logo auf dunklem Hintergrund",
+      "Nexora Digital gestaltet und entwickelt Websites, Anwendungen und digitale Lösungen für wachsende Unternehmen.",
+    ogTitle: "Nexora Digital. Digitale Ideen. Echte Lösungen.",
+    ogDescription: "Wir gestalten und entwickeln Websites, Anwendungen und digitale Lösungen für wachsende Unternehmen.",
+    ogAlt: "Nexora Digital Logo auf warmem Elfenbein-Hintergrund",
   },
   a11y: {
     skip: "Zum Inhalt springen",
@@ -16,138 +15,71 @@ export default {
     closeMenu: "Menü schließen",
     language: "Sprache",
     languageNames: { en: "English", de: "Deutsch", bs: "Bosanski" },
-    heroVisual: "Abstrakte Komposition aus vier ineinander liegenden abgerundeten Quadraten",
+    heroVisual: "Abstrakte Illustration einer Website-Oberfläche",
     projectPlaceholder: "Platzhaltervorschau, durch einen Projekt-Screenshot ersetzen",
     footerNav: "Fußnavigation",
     external: "öffnet in einem neuen Tab",
   },
   nav: {
-    home: "Start",
     services: "Leistungen",
     work: "Projekte",
     about: "Über uns",
     contact: "Kontakt",
-    cta: "Kontakt aufnehmen",
   },
   hero: {
-    line1: "Digitale Erlebnisse.",
-    line2: "Gebaut, um Unternehmen voranzubringen.",
-    text:
-      "Wir gestalten und entwickeln digitale Erlebnisse, Websites und Softwarelösungen, mit denen Unternehmen wachsen, effizienter arbeiten und sich abheben.",
+    line1: "Digitale Ideen.",
+    line2: "Echte Lösungen.",
+    text: "Wir gestalten und entwickeln Websites, Anwendungen und digitale Lösungen für wachsende Unternehmen.",
     primary: "Projekte ansehen",
-    secondary: "Kontakt aufnehmen",
+    secondary: "Sprechen wir",
   },
   services: {
-    title: "Was wir umsetzen",
-    intro: "Fünf Disziplinen, ein Team. Wir begleiten ein Projekt von der ersten Skizze bis zum stabilen, live geschalteten Produkt.",
+    title: "Was wir tun",
+    intro: "Von der ersten Skizze bis zum Launch.",
     items: [
-      {
-        title: "Webdesign & Webentwicklung",
-        text: "Professionelle, responsive Websites, die Ihre Marke überzeugend präsentieren und Besucher zu Kunden machen.",
-      },
-      {
-        title: "Webanwendungen",
-        text: "Individuelle webbasierte Plattformen und Geschäftsanwendungen, die auf Ihre tatsächlichen betrieblichen Anforderungen zugeschnitten sind.",
-      },
-      {
-        title: "UI/UX-Design",
-        text: "Intuitive Oberflächen und durchdachte Nutzererlebnisse.",
-      },
-      {
-        title: "Softwarelösungen",
-        text: "Maßgeschneiderte digitale Werkzeuge, die Arbeitsabläufe vereinfachen und Geschäftsprozesse verbessern.",
-      },
-      {
-        title: "Softwaretests & Qualitätssicherung",
-        text: "Tests und Qualitätssicherung mit Fokus auf Zuverlässigkeit und Benutzerfreundlichkeit, damit Fehler gefunden werden, bevor Nutzer sie erleben.",
-      },
+      { title: "Webdesign & Webentwicklung", text: "Responsive Websites, die Ihre Marke präsentieren und Kunden gewinnen." },
+      { title: "Webanwendungen", text: "Individuelle Plattformen, passend zu Ihren Abläufen." },
+      { title: "UI/UX-Design", text: "Klare, gut bedienbare Oberflächen." },
+      { title: "Softwarelösungen", text: "Maßgeschneiderte Werkzeuge für den Arbeitsalltag." },
+      { title: "Tests & Qualitätssicherung", text: "Wir finden Fehler, bevor Ihre Nutzer sie finden." },
     ],
   },
   work: {
     title: "Ausgewählte Projekte",
-    intro: "Eine wachsende Sammlung von Projekten, die wir gestaltet und umgesetzt haben.",
+    intro: "Einige unserer Projekte.",
     placeholderBadge: "Platzhalter",
     visit: "Projekt ansehen",
-    caseStudy: "Fallstudie lesen",
     technologies: "Technologien",
     items: {
-      p1: {
-        name: "Projektname",
-        category: "Website",
-        description: "Ersetzen Sie diesen Platzhalter durch eine kurze Beschreibung des Projekts und Ihrer Rolle darin.",
-      },
-      p2: {
-        name: "Projektname",
-        category: "Webanwendung",
-        description: "Ersetzen Sie diesen Platzhalter durch eine kurze Beschreibung des Projekts und Ihrer Rolle darin.",
-      },
-      p3: {
-        name: "Projektname",
-        category: "UI/UX-Design",
-        description: "Ersetzen Sie diesen Platzhalter durch eine kurze Beschreibung des Projekts und Ihrer Rolle darin.",
-      },
-      p4: {
-        name: "Projektname",
-        category: "Softwarelösung",
-        description: "Ersetzen Sie diesen Platzhalter durch eine kurze Beschreibung des Projekts und Ihrer Rolle darin.",
-      },
+      p1: { name: "Projektname", category: "Website", description: "Hier steht eine kurze Projektbeschreibung." },
+      p2: { name: "Projektname", category: "Webanwendung", description: "Hier steht eine kurze Projektbeschreibung." },
+      p3: { name: "Projektname", category: "UI/UX-Design", description: "Hier steht eine kurze Projektbeschreibung." },
+      p4: { name: "Projektname", category: "Softwarelösung", description: "Hier steht eine kurze Projektbeschreibung." },
     },
   },
   about: {
-    title: "Gute digitale Produkte entstehen nicht zufällig.",
-    text:
-      "Nexora ist ein Team aus Entwicklern und kreativen Problemlösern. Wir verbinden Design, Entwicklung und technisches Denken, um digitale Lösungen zu schaffen, die echte Probleme lösen.",
-    points: [
-      {
-        title: "Unser Ansatz",
-        text: "Wir beginnen beim Problem, nicht bei der Technologie, und wählen die einfachste Lösung, die funktioniert.",
-      },
-      {
-        title: "Anspruch an Qualität",
-        text: "Wir testen, was wir bauen, und beheben Fehler, bevor sie Ihre Nutzer erreichen.",
-      },
-      {
-        title: "Praxisnahe Lösungen",
-        text: "Jede Funktion muss ihren Platz verdienen, indem sie Ihrem Unternehmen oder Ihren Kunden nützt.",
-      },
-      {
-        title: "Gemeinsames Arbeiten",
-        text: "Designer und Entwickler arbeiten Hand in Hand, und mit jedem Projekt entwickeln wir unser Handwerk weiter.",
-      },
-    ],
+    title: "Gute Produkte entstehen nicht zufällig.",
+    text: "Wir sind ein Team aus Entwicklern und Designern. Aus Ideen machen wir digitale Produkte, die funktionieren.",
   },
   process: {
     title: "So arbeiten wir",
-    intro: "Ein klarer Weg vom ersten Gespräch bis zum fertigen Produkt.",
     steps: [
-      {
-        title: "Analyse",
-        text: "Wir verstehen Ihr Unternehmen, Ihre Ziele, Ihre Nutzer und Ihre Anforderungen.",
-      },
-      {
-        title: "Konzept & Design",
-        text: "Wir definieren die Lösung, die Struktur und das Nutzererlebnis.",
-      },
-      {
-        title: "Entwicklung",
-        text: "Wir entwickeln, integrieren, testen und verfeinern das Produkt.",
-      },
-      {
-        title: "Launch & Betreuung",
-        text: "Wir nehmen die Lösung in Betrieb und übernehmen die vereinbarte laufende Betreuung.",
-      },
+      { title: "Verstehen", text: "Wir lernen Ihr Unternehmen und Ihre Ziele kennen." },
+      { title: "Gestalten", text: "Wir entwerfen Struktur und Oberfläche." },
+      { title: "Entwickeln", text: "Wir bauen, testen und verfeinern." },
+      { title: "Launchen", text: "Wir gehen live und bleiben erreichbar." },
     ],
   },
   contact: {
-    title: "Sie haben eine Idee? Lassen Sie uns etwas Sinnvolles bauen.",
-    text: "Erzählen Sie uns, woran Sie arbeiten. Wir antworten per E-Mail und vereinbaren gern ein Gespräch.",
+    title: "Sie haben eine Idee? Sprechen wir darüber.",
+    text: "Erzählen Sie uns von Ihrem Projekt. Wir antworten per E-Mail.",
     emailLabel: "E-Mail",
     whatsappLabel: "WhatsApp",
     socialLabel: "Folgen Sie uns",
     form: {
       name: "Name",
       email: "E-Mail",
-      message: "Wie können wir helfen?",
+      message: "Ihr Projekt",
       submit: "Nachricht senden",
       sending: "Wird gesendet…",
       errors: {
@@ -158,17 +90,13 @@ export default {
         messageShort: "Bitte schreiben Sie mindestens 20 Zeichen, damit wir Ihre Anfrage verstehen.",
         summary: "Bitte korrigieren Sie die markierten Felder.",
       },
-      success: "Vielen Dank. Ihre Nachricht wurde gesendet, wir melden uns per E-Mail bei Ihnen.",
+      success: "Vielen Dank. Ihre Nachricht wurde gesendet, wir antworten per E-Mail.",
       failure: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.",
       mailto: "Ihre E-Mail-App sollte sich mit der vorbereiteten Nachricht öffnen. Falls nichts passiert, schreiben Sie uns direkt an die oben genannte Adresse.",
       mailSubject: "Projektanfrage von {name}",
     },
   },
   footer: {
-    tagline: "Ein Digitalstudio für Websites, Webanwendungen und Software.",
-    navigation: "Navigation",
-    services: "Leistungen",
-    contact: "Kontakt",
     rights: "Alle Rechte vorbehalten.",
     backToTop: "Nach oben",
   },

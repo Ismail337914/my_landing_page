@@ -52,7 +52,7 @@ export default defineConfig({
         );
         await writeFile(
           join(dist, "404.html"),
-          `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | Nexora Digital</title><body style="background:#0e1117;color:#edeff4;font-family:system-ui,sans-serif;padding:2rem"><h1>404</h1><p><a style="color:#7fa2ff" href="${site.basePath}/en/">Nexora Digital</a></p></body></html>\n`,
+          `<!doctype html><html lang="${site.defaultLanguage}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | Nexora Digital</title><body style="background:#F5F3EE;color:#171B24;font-family:system-ui,sans-serif;padding:2rem"><h1>404</h1><p><a style="color:#3553BD" href="${site.basePath}/${site.defaultLanguage}/">Nexora Digital</a></p></body></html>\n`,
         );
 
         await rm(join(dist, ".vite"), { recursive: true, force: true });

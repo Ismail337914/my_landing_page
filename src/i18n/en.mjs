@@ -1,12 +1,11 @@
 export default {
   meta: {
-    title: "Nexora Digital | Websites, web applications and software",
+    title: "Nexora Digital | Websites, applications and digital solutions",
     description:
-      "Nexora Digital is a digital studio that designs and builds professional websites, web applications and software solutions for businesses.",
-    ogTitle: "Nexora Digital. Digital experiences built to move businesses forward.",
-    ogDescription:
-      "We design and develop websites, web applications and software solutions that help businesses grow and operate smarter.",
-    ogAlt: "Nexora Digital logo on a dark background",
+      "Nexora Digital designs and builds websites, applications and digital solutions for growing businesses.",
+    ogTitle: "Nexora Digital. Digital ideas. Real solutions.",
+    ogDescription: "We design and build websites, applications and digital solutions for growing businesses.",
+    ogAlt: "Nexora Digital logo on a warm ivory background",
   },
   a11y: {
     skip: "Skip to content",
@@ -16,138 +15,71 @@ export default {
     closeMenu: "Close menu",
     language: "Language",
     languageNames: { en: "English", de: "Deutsch", bs: "Bosanski" },
-    heroVisual: "Abstract composition of four nested rounded squares",
+    heroVisual: "Abstract illustration of a website interface",
     projectPlaceholder: "Placeholder preview, replace with a project screenshot",
     footerNav: "Footer navigation",
     external: "opens in a new tab",
   },
   nav: {
-    home: "Home",
     services: "Services",
-    work: "Our Work",
+    work: "Work",
     about: "About",
     contact: "Contact",
-    cta: "Let's Talk",
   },
   hero: {
-    line1: "Digital experiences.",
-    line2: "Built to move businesses forward.",
-    text:
-      "We design and develop digital experiences, websites, and software solutions that help businesses grow, operate smarter, and stand out.",
-    primary: "Explore Our Work",
-    secondary: "Let's Talk",
+    line1: "Digital ideas.",
+    line2: "Real solutions.",
+    text: "We design and build websites, applications, and digital solutions for growing businesses.",
+    primary: "Explore our work",
+    secondary: "Let's talk",
   },
   services: {
-    title: "What we build",
-    intro: "Five disciplines, one team. We take a project from the first sketch to a product that is live and reliable.",
+    title: "What we do",
+    intro: "From first sketch to launch.",
     items: [
-      {
-        title: "Web Design & Development",
-        text: "Professional, responsive websites designed to represent brands and convert visitors into customers.",
-      },
-      {
-        title: "Web Applications",
-        text: "Custom web-based platforms and business applications built around real operational needs.",
-      },
-      {
-        title: "UI/UX Design",
-        text: "Intuitive interfaces and thoughtful user experiences.",
-      },
-      {
-        title: "Software Solutions",
-        text: "Tailored digital tools that simplify workflows and improve business operations.",
-      },
-      {
-        title: "Software Testing & Quality Assurance",
-        text: "Testing and quality assurance focused on reliability, usability, and identifying issues before they reach users.",
-      },
+      { title: "Web Design & Development", text: "Responsive websites that present your brand and win customers." },
+      { title: "Web Applications", text: "Custom platforms built around how your business works." },
+      { title: "UI/UX Design", text: "Clear, usable interfaces people enjoy." },
+      { title: "Software Solutions", text: "Tailored tools that simplify daily work." },
+      { title: "Testing & Quality Assurance", text: "Testing that finds problems before your users do." },
     ],
   },
   work: {
     title: "Selected work",
-    intro: "A growing collection of projects we have designed and built.",
+    intro: "A few projects we have built.",
     placeholderBadge: "Placeholder",
     visit: "Visit project",
-    caseStudy: "Read case study",
     technologies: "Technologies",
     items: {
-      p1: {
-        name: "Project name",
-        category: "Website",
-        description: "Replace this placeholder with a short description of the project and your role in it.",
-      },
-      p2: {
-        name: "Project name",
-        category: "Web application",
-        description: "Replace this placeholder with a short description of the project and your role in it.",
-      },
-      p3: {
-        name: "Project name",
-        category: "UI/UX design",
-        description: "Replace this placeholder with a short description of the project and your role in it.",
-      },
-      p4: {
-        name: "Project name",
-        category: "Software solution",
-        description: "Replace this placeholder with a short description of the project and your role in it.",
-      },
+      p1: { name: "Project name", category: "Website", description: "Add a short project description here." },
+      p2: { name: "Project name", category: "Web application", description: "Add a short project description here." },
+      p3: { name: "Project name", category: "UI/UX design", description: "Add a short project description here." },
+      p4: { name: "Project name", category: "Software solution", description: "Add a short project description here." },
     },
   },
   about: {
-    title: "Good digital products don't happen by accident.",
-    text:
-      "Nexora is a team of developers and creative problem-solvers. We combine design, development and technical thinking to build digital solutions that solve actual problems.",
-    points: [
-      {
-        title: "Our approach",
-        text: "We start with the problem, not the technology, and choose the simplest solution that works.",
-      },
-      {
-        title: "Commitment to quality",
-        text: "We test what we build and fix issues before they reach your users.",
-      },
-      {
-        title: "Practical solutions",
-        text: "Every feature has to earn its place by helping your business or your customers.",
-      },
-      {
-        title: "Working together",
-        text: "Designers and developers work side by side, and we keep improving our craft with every project.",
-      },
-    ],
+    title: "Good products don't happen by accident.",
+    text: "We are a team of developers and designers. We turn ideas into digital products that work.",
   },
   process: {
     title: "How we work",
-    intro: "A clear path from the first conversation to a live product.",
     steps: [
-      {
-        title: "Discover",
-        text: "Understand the client's business, goals, users, and requirements.",
-      },
-      {
-        title: "Plan & Design",
-        text: "Define the solution, structure, and user experience.",
-      },
-      {
-        title: "Develop",
-        text: "Build, integrate, test, and refine the product.",
-      },
-      {
-        title: "Launch & Support",
-        text: "Deploy the solution and provide agreed ongoing support.",
-      },
+      { title: "Discover", text: "We learn your business and goals." },
+      { title: "Design", text: "We shape the structure and interface." },
+      { title: "Develop", text: "We build, test and refine." },
+      { title: "Launch", text: "We go live and stay available." },
     ],
   },
   contact: {
-    title: "Have an idea? Let's build something meaningful.",
-    text: "Tell us what you are working on. We reply by email and are happy to schedule a call.",
+    title: "Have an idea? Let's talk.",
+    text: "Tell us about your project. We reply by email.",
     emailLabel: "Email",
     whatsappLabel: "WhatsApp",
     socialLabel: "Follow us",
     form: {
       name: "Name",
       email: "Email",
-      message: "How can we help?",
+      message: "Your project",
       submit: "Send message",
       sending: "Sending…",
       errors: {
@@ -158,17 +90,13 @@ export default {
         messageShort: "Please write at least 20 characters so we can understand your request.",
         summary: "Please correct the highlighted fields.",
       },
-      success: "Thank you. Your message was sent and we will get back to you by email.",
+      success: "Thank you. Your message was sent and we will reply by email.",
       failure: "Your message could not be sent. Please try again or write to us directly by email.",
       mailto: "Your email app should open with your message ready to send. If nothing happens, write to us directly at the address above.",
       mailSubject: "Project inquiry from {name}",
     },
   },
   footer: {
-    tagline: "A digital studio for websites, web applications and software.",
-    navigation: "Navigation",
-    services: "Services",
-    contact: "Contact",
     rights: "All rights reserved.",
     backToTop: "Back to top",
   },

@@ -52,8 +52,8 @@ const seo = (lang, t) => {
 const head = (lang, t, assetVersion) => `<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e1117" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F5F3EE" />
+    <meta name="color-scheme" content="light" />
     ${seo(lang, t)}
     <link rel="icon" href="${rel("/favicon.svg")}" type="image/svg+xml" />
     <link rel="stylesheet" href="${rel(`/assets/main.css?v=${assetVersion}`)}" />
@@ -89,11 +89,11 @@ export function renderRoot({ assetVersion }) {
   const t = dictionaries[site.defaultLanguage];
   const langs = site.languages;
   return `<!doctype html>
-<html lang="en">
+<html lang="${htmlLang[site.defaultLanguage]}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e1117" />
+    <meta name="theme-color" content="#F5F3EE" />
     <title>${esc(t.meta.title)}</title>
     <meta name="description" content="${esc(t.meta.description)}" />
     <link rel="canonical" href="${pageUrl(site.defaultLanguage)}" />
@@ -113,9 +113,9 @@ export function renderRoot({ assetVersion }) {
       })();
     </script>
   </head>
-  <body style="background:#0e1117;color:#edeff4;font-family:system-ui,sans-serif">
-    <p style="padding:2rem"><a style="color:#7fa2ff" href="${rel("/en/")}">Nexora Digital</a> ·
-      ${langs.map((l) => `<a style="color:#7fa2ff" href="${rel(`/${l}/`)}" hreflang="${l}">${l.toUpperCase()}</a>`).join(" ")}</p>
+  <body style="background:#F5F3EE;color:#171B24;font-family:system-ui,sans-serif">
+    <p style="padding:2rem"><a style="color:#3553BD" href="${rel("/en/")}">Nexora Digital</a> ·
+      ${langs.map((l) => `<a style="color:#3553BD" href="${rel(`/${l}/`)}" hreflang="${l}">${l.toUpperCase()}</a>`).join(" ")}</p>
   </body>
 </html>
 `;

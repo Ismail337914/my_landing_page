@@ -1,15 +1,9 @@
-import { esc, join } from "./html.mjs";
+import { esc } from "./html.mjs";
 import { serviceIcons, serviceOrder, logoMark } from "./icons.mjs";
 import { projects } from "../data/projects.mjs";
 import { site } from "../config.mjs";
 
-const NAV = [
-  ["home", "home"],
-  ["services", "services"],
-  ["work", "work"],
-  ["about", "about"],
-  ["contact", "contact"],
-];
+const NAV = ["services", "work", "about", "contact"];
 
 const url = (path) => `${site.basePath}${path}`;
 const langHref = (lang, hash = "") => url(`/${lang}/${hash}`);
@@ -35,15 +29,14 @@ export const langSwitch = (t, lang, variant) => {
 
 export const nav = (t, lang) => `
 <header class="site-header" data-header>
-  <div class="header-bar">
+  <div class="header-bar container">
     <nav class="nav" aria-label="${esc(t.a11y.primaryNav)}">
       ${logo(t, lang)}
       <ul class="nav-links">
-        ${NAV.map(([id, key]) => `<li><a href="#${id}" data-nav="${id}">${esc(t.nav[key])}</a></li>`).join("")}
+        ${NAV.map((id) => `<li><a href="#${id}" data-nav="${id}">${esc(t.nav[id])}</a></li>`).join("")}
       </ul>
       <div class="nav-tools">
         ${langSwitch(t, lang, "bar")}
-        <a class="btn btn--primary btn--small nav-cta" href="#contact">${esc(t.nav.cta)}</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn data-label-open="${esc(t.a11y.openMenu)}" data-label-close="${esc(t.a11y.closeMenu)}" aria-label="${esc(t.a11y.openMenu)}">
           <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
         </button>
@@ -51,12 +44,9 @@ export const nav = (t, lang) => `
     </nav>
     <div class="menu" id="mobile-menu" data-menu>
       <ul class="menu-links">
-        ${NAV.map(([id, key]) => `<li><a href="#${id}" data-nav="${id}">${esc(t.nav[key])}</a></li>`).join("")}
+        ${NAV.map((id) => `<li><a href="#${id}" data-nav="${id}">${esc(t.nav[id])}</a></li>`).join("")}
       </ul>
-      <div class="menu-foot">
-        ${langSwitch(t, lang, "menu")}
-        <a class="btn btn--primary" href="#contact">${esc(t.nav.cta)}</a>
-      </div>
+      <div class="menu-foot">${langSwitch(t, lang, "menu")}</div>
     </div>
   </div>
 </header>`;
@@ -69,7 +59,7 @@ export const hero = (t) => `
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title">
         <span class="line"><span class="line-in">${esc(t.hero.line1)}</span></span>
-        <span class="line line--soft"><span class="line-in">${esc(t.hero.line2)}</span></span>
+        <span class="line"><span class="line-in">${esc(t.hero.line2)}</span></span>
       </h1>
       <p class="hero-text">${esc(t.hero.text)}</p>
       <div class="hero-actions">
@@ -77,9 +67,14 @@ export const hero = (t) => `
         <a class="btn btn--ghost btn--large" href="#contact">${esc(t.hero.secondary)}</a>
       </div>
     </div>
-    <div class="hero-visual" role="img" aria-label="${esc(t.a11y.heroVisual)}" data-hero-visual>
-      <div class="rings" aria-hidden="true">
-        <div class="ring ring--1"><div class="ring ring--2"><div class="ring ring--3"><div class="ring ring--4"><div class="ring ring--core"></div></div></div></div></div>
+    <div class="hv" role="img" aria-label="${esc(t.a11y.heroVisual)}">
+      <div class="hv-panel" aria-hidden="true">
+        <div class="hv-card">
+          <div class="hv-dots"><i></i><i></i><i></i></div>
+          <div class="hv-lines"><span></span><span></span></div>
+          <div class="hv-media"><span class="hv-b hv-b--1"></span><span class="hv-b hv-b--2"></span><span class="hv-b hv-b--3"></span></div>
+          <div class="hv-cta"><span class="hv-pill"></span><span class="hv-pill hv-pill--ghost"></span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -90,7 +85,7 @@ export const hero = (t) => `
 export const services = (t) => `
 <section id="services" class="section" aria-labelledby="services-title" data-section>
   <div class="container split">
-    <header class="section-head section-head--sticky">
+    <header class="section-head section-head--sticky" data-reveal>
       <h2 id="services-title" class="h2">${esc(t.services.title)}</h2>
       <p class="lead">${esc(t.services.intro)}</p>
     </header>
@@ -98,12 +93,10 @@ export const services = (t) => `
       ${t.services.items
         .map(
           (item, i) => `
-      <li class="service">
+      <li class="service" data-reveal style="--d:${i * 60}ms">
         <div class="svc-icon" aria-hidden="true"><div class="svc-plate">${serviceIcons[serviceOrder[i]]}</div></div>
-        <div class="svc-body">
-          <h3 class="h3">${esc(item.title)}</h3>
-          <p>${esc(item.text)}</p>
-        </div>
+        <h3 class="svc-title">${esc(item.title)}</h3>
+        <p class="svc-text">${esc(item.text)}</p>
       </li>`,
         )
         .join("")}
@@ -115,32 +108,34 @@ export const services = (t) => `
 
 const placeholderFrame = (t, layout) => `
   <div class="shot shot--${layout}" role="img" aria-label="${esc(t.a11y.projectPlaceholder)}">
+    <div class="shot-win">
+      <div class="shot-top"><i></i><i></i><i></i></div>
+      <div class="shot-body">
+        <span class="shot-line"></span><span class="shot-line shot-line--short"></span><span class="shot-pill"></span>
+        <span class="shot-block shot-block--a"></span><span class="shot-block shot-block--b"></span>
+      </div>
+    </div>
     <span class="shot-badge">${esc(t.work.placeholderBadge)}</span>
-    <span class="shot-bar"></span><span class="shot-bar shot-bar--short"></span>
-    <span class="shot-block"></span><span class="shot-block shot-block--b"></span><span class="shot-block shot-block--c"></span>
   </div>`;
 
-const projectCard = (t, p) => {
+const projectCard = (t, p, i) => {
   const copy = t.work.items[p.id];
-  const name = p.url
+  const title = p.url
     ? `<a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.name)}<span class="sr-only"> (${esc(t.a11y.external)})</span></a>`
     : esc(copy.name);
   const image = p.image
     ? `<img src="${esc(p.image)}" alt="${esc(copy.name)}" loading="lazy" decoding="async" />`
     : placeholderFrame(t, p.layout);
   return `
-    <article class="card card--${p.layout}">
-      <div class="card-media">
-        ${image}
-        <div class="card-overlay">
+    <article class="card card--${p.layout}" data-reveal style="--d:${(i % 2) * 80}ms">
+      <div class="card-media">${image}</div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3 class="card-title">${title}</h3>
           <p class="card-cat">${esc(copy.category)}</p>
-          <h3 class="card-title">${name}</h3>
-          <div class="card-more">
-            <p>${esc(copy.description)}</p>
-            <ul class="chips" aria-label="${esc(t.work.technologies)}">${p.technologies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-            ${p.caseStudyUrl ? `<a class="card-case" href="${esc(p.caseStudyUrl)}">${esc(t.work.caseStudy)}</a>` : ""}
-          </div>
         </div>
+        <p class="card-text">${esc(copy.description)}</p>
+        <ul class="chips" aria-label="${esc(t.work.technologies)}">${p.technologies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
     </article>`;
 };
@@ -148,12 +143,12 @@ const projectCard = (t, p) => {
 export const work = (t) => `
 <section id="work" class="section" aria-labelledby="work-title" data-section>
   <div class="container">
-    <header class="section-head section-head--row">
+    <header class="section-head section-head--row" data-reveal>
       <h2 id="work-title" class="h2">${esc(t.work.title)}</h2>
       <p class="lead">${esc(t.work.intro)}</p>
     </header>
     <div class="work-grid">
-      ${projects.map((p) => projectCard(t, p)).join("")}
+      ${projects.map((p, i) => projectCard(t, p, i)).join("")}
     </div>
   </div>
 </section>`;
@@ -163,13 +158,8 @@ export const work = (t) => `
 export const about = (t) => `
 <section id="about" class="section section--about" aria-labelledby="about-title" data-section>
   <div class="container about-grid">
-    <h2 id="about-title" class="about-title">${esc(t.about.title)}</h2>
-    <div class="about-body">
-      <p class="lead lead--large">${esc(t.about.text)}</p>
-      <dl class="points">
-        ${t.about.points.map((p) => `<div class="point"><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`).join("")}
-      </dl>
-    </div>
+    <h2 id="about-title" class="about-title" data-reveal>${esc(t.about.title)}</h2>
+    <p class="about-text" data-reveal style="--d:120ms">${esc(t.about.text)}</p>
   </div>
 </section>`;
 
@@ -178,17 +168,16 @@ export const about = (t) => `
 export const process = (t) => `
 <section id="process" class="section" aria-labelledby="process-title">
   <div class="container">
-    <header class="section-head section-head--row">
+    <header class="section-head" data-reveal>
       <h2 id="process-title" class="h2">${esc(t.process.title)}</h2>
-      <p class="lead">${esc(t.process.intro)}</p>
     </header>
     <ol class="steps" data-steps>
       ${t.process.steps
         .map(
           (s, i) => `
-      <li class="step" style="--n:${i}">
+      <li class="step">
         <span class="step-node" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-        <h3 class="h3">${esc(s.title)}</h3>
+        <h3 class="step-title">${esc(s.title)}</h3>
         <p>${esc(s.text)}</p>
       </li>`,
         )
@@ -207,7 +196,7 @@ const socialLinks = (t, cls = "social") => {
     .join("")}</ul>`;
 };
 
-const field = (id, label, control, hint = "") => `
+const field = (id, label, control) => `
   <div class="field" data-field="${id}">
     <label for="f-${id}">${esc(label)}</label>
     ${control}
@@ -228,16 +217,16 @@ export const contact = (t) => {
   return `
 <section id="contact" class="section section--contact" aria-labelledby="contact-title" data-section>
   <div class="container contact-grid">
-    <div class="contact-copy">
-      <h2 id="contact-title" class="h2 h2--large">${esc(t.contact.title)}</h2>
-      <p class="lead">${esc(t.contact.text)}</p>
+    <div class="contact-copy" data-reveal>
+      <h2 id="contact-title" class="contact-title">${esc(t.contact.title)}</h2>
+      <p class="contact-lead">${esc(t.contact.text)}</p>
       <dl class="contact-list">
         <div><dt>${esc(t.contact.emailLabel)}</dt><dd><a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></dd></div>
         <div><dt>${esc(t.contact.whatsappLabel)}</dt><dd><a href="${esc(wa)}" target="_blank" rel="noopener noreferrer">${esc(site.contact.whatsappDisplay)}<span class="sr-only"> (${esc(t.a11y.external)})</span></a></dd></div>
       </dl>
       ${socialLinks(t)}
     </div>
-    <form class="panel" novalidate data-form data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.contact.email)}" data-messages="${esc(messages)}">
+    <form class="panel" novalidate data-reveal style="--d:120ms" data-form data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.contact.email)}" data-messages="${esc(messages)}">
       ${field("name", f.name, `<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" />`)}
       ${field("email", f.email, `<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" />`)}
       ${field("message", f.message, `<textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea>`)}
@@ -254,26 +243,11 @@ export const contact = (t) => {
 export const footer = (t, lang, year) => `
 <footer class="footer">
   <div class="container footer-grid">
-    <div class="footer-brand">
-      ${logo(t, lang)}
-      <p>${esc(t.footer.tagline)}</p>
-    </div>
+    ${logo(t, lang)}
     <nav aria-label="${esc(t.a11y.footerNav)}">
-      <h2 class="footer-h">${esc(t.footer.navigation)}</h2>
-      <ul>${NAV.map(([id, key]) => `<li><a href="#${id}">${esc(t.nav[key])}</a></li>`).join("")}</ul>
+      <ul class="footer-links">${NAV.map((id) => `<li><a href="#${id}">${esc(t.nav[id])}</a></li>`).join("")}</ul>
     </nav>
-    <div>
-      <h2 class="footer-h">${esc(t.footer.services)}</h2>
-      <ul>${t.services.items.map((s) => `<li>${esc(s.title)}</li>`).join("")}</ul>
-    </div>
-    <div>
-      <h2 class="footer-h">${esc(t.footer.contact)}</h2>
-      <ul>
-        <li><a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li>
-        <li><a href="https://wa.me/${esc(site.contact.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (${esc(t.a11y.external)})</span></a></li>
-      </ul>
-      ${socialLinks(t, "social social--footer")}
-    </div>
+    <a class="footer-mail" href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a>
   </div>
   <div class="container footer-base">
     <p>© <span data-year>${year}</span> ${esc(site.name)}. ${esc(t.footer.rights)}</p>
@@ -282,4 +256,3 @@ export const footer = (t, lang, year) => `
 </footer>`;
 
 export const sections = { nav, hero, services, work, about, process, contact, footer };
-export { join };

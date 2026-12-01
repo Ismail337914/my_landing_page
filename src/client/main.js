@@ -83,43 +83,23 @@
     });
   });
 
-  /* Process line draws once when it scrolls into view */
-  var steps = document.querySelector("[data-steps]");
-  if (steps && "IntersectionObserver" in window && !reduceMotion) {
-    doc.classList.add("js-steps");
-    var drawn = new IntersectionObserver(
-      function (entries, obs) {
+  /* Scroll reveal. Content is hidden only after this script has confirmed it can
+     reveal it again, so a failed script never leaves the page blank. */
+  var targets = document.querySelectorAll("[data-reveal], [data-steps]");
+  if ("IntersectionObserver" in window && !reduceMotion && targets.length) {
+    doc.classList.add("js-reveal");
+    var io = new IntersectionObserver(
+      function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-in");
-            obs.unobserve(entry.target);
+            io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
-    drawn.observe(steps);
-  }
-
-  /* Hero: soft light follows the pointer */
-  var visual = document.querySelector("[data-hero-visual]");
-  if (visual && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
-    var frame = 0;
-    window.addEventListener(
-      "pointermove",
-      function (e) {
-        if (frame) return;
-        frame = requestAnimationFrame(function () {
-          frame = 0;
-          var r = visual.getBoundingClientRect();
-          var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-          var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-          visual.style.setProperty("--mx", x + "%");
-          visual.style.setProperty("--my", y + "%");
-        });
-      },
-      { passive: true }
-    );
+    targets.forEach(function (el) { io.observe(el); });
   }
 
   /* Contact form: real validation, real submission */
