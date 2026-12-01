@@ -1,0 +1,9 @@
+{
+  "name": "smuze-ba",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Moderan portal Srednje muzičke škole Zenica s prijavom i objavljivanjem sadržaja",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" }
+}
