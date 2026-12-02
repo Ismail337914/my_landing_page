@@ -167,3 +167,10 @@ dd small{color:var(--muted);font-size:.8rem}
   .hero-media video{display:none}
   .car,.btn,summary::after{transition:none}
 }
+
+/* form fields must never outgrow their box (iOS/Android date inputs have an intrinsic width) */
+.hero-grid > *,.quick,.quick label,.row > *{min-width:0}
+.quick input,.quick select{display:block;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.quick input[type="date"]{line-height:1.2}
+.quick input::-webkit-date-and-time-value{text-align:left;min-width:0}
+.quick select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23A9ADB3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .8rem center/1.1rem no-repeat;padding-right:2.6rem}
